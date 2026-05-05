@@ -51,14 +51,14 @@ function formatDate(date: Date) {
     <section class="hero">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero-inner">
-        <span class="section-label">Música para bebés</span>
         <h1 class="hero-title">
-          Dulces sueños<br />
-          <em>para tu familia</em>
+          No es silencio<br />
+          <em>lo que necesita.</em>
         </h1>
+        <p class="hero-statement">Es seguridad.</p>
         <p class="hero-sub">
-          Canciones de cuna y sonidos relajantes que ayudan a los bebés a dormir
-          profundamente. Disponible en Spotify para toda la familia.
+          Canciones de cuna y sonidos de la naturaleza para acompañar
+          el sueño de tu bebé — desde la calma, no desde la urgencia.
         </p>
         <div class="hero-actions">
           <a
@@ -82,10 +82,10 @@ function formatDate(date: Date) {
       <div class="container">
         <div class="section-head">
           <span class="section-label">Nuestras playlists</span>
-          <h2 class="section-title">Música para cada momento</h2>
+          <h2 class="section-title">Para cuando las palabras<br />no alcanzan</h2>
           <p class="section-sub">
-            Cada playlist está cuidadosamente seleccionada para crear el ambiente
-            perfecto para el sueño.
+            Más de 19 millones de reproducciones al año — no porque lo hayamos
+            pedido, sino porque algo en esto resuena.
           </p>
         </div>
 
@@ -116,31 +116,27 @@ function formatDate(date: Date) {
     <section class="about">
       <div class="container about-inner">
         <div class="about-text">
-          <span class="section-label">Nuestra historia</span>
-          <h2 class="section-title">Música creada<br />para el descanso</h2>
+          <span class="section-label">Lo que creemos</span>
+          <h2 class="section-title">Tu calma<br /><em>también se escucha.</em></h2>
           <p class="about-body">
-            Somnia Lullabies nació con una misión simple: ayudar a bebés y familias
-            a dormir mejor. Cada playlist está diseñada para crear el ambiente perfecto
-            para el sueño, combinando la suavidad de las canciones de cuna con los
-            sonidos relajantes de la naturaleza.
+            Somnia Lullabies nació de una observación sencilla: el sonido que
+            calma a un bebé no es silencio — es presencia. Las canciones de cuna
+            llevan siglos haciendo lo mismo porque funcionan, no porque sean magia.
           </p>
           <p class="about-body">
-            Nuestra música llega a familias hispanohablantes y portuguesas en todo el
-            mundo. Disponible en Español, Portugués e Inglés en Spotify.
+            Nuestra música llega a familias hispanohablantes y portuguesas en todo
+            el mundo. En Spotify, en español y en portugués.
           </p>
         </div>
-        <div class="about-stats">
-          <div class="stat-card">
-            <span class="stat-num">4+</span>
-            <span class="stat-label">Playlists</span>
+        <div class="about-principles">
+          <div class="principle-card">
+            <p>"El cansancio no es un fallo. Es crianza."</p>
           </div>
-          <div class="stat-card">
-            <span class="stat-num">3</span>
-            <span class="stat-label">Idiomas</span>
+          <div class="principle-card">
+            <p>"El bebé no es un problema.<br />Es una persona que aprende a descansar."</p>
           </div>
-          <div class="stat-card">
-            <span class="stat-num">∞</span>
-            <span class="stat-label">Noches tranquilas</span>
+          <div class="principle-card">
+            <p>"La música no lo resuelve.<br />Te acompaña."</p>
           </div>
         </div>
       </div>
@@ -216,6 +212,15 @@ function formatDate(date: Date) {
   .hero-title em {
     font-style: italic;
     color: var(--accent);
+  }
+
+  .hero-statement {
+    font-family: var(--font-head);
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-style: italic;
+    color: var(--accent);
+    margin-top: -0.75rem;
+    letter-spacing: -0.01em;
   }
 
   .hero-sub {
@@ -316,34 +321,26 @@ function formatDate(date: Date) {
     margin-top: 1.25rem;
   }
 
-  .about-stats {
+  .about-principles {
     display: flex;
     flex-direction: column;
     gap: 1rem;
   }
 
-  .stat-card {
+  .principle-card {
+    border-left: 2px solid var(--accent);
+    padding: 1.125rem 1.5rem;
     background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: 16px;
-    padding: 1.5rem 2rem;
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
+    border-radius: 0 16px 16px 0;
   }
 
-  .stat-num {
+  .principle-card p {
     font-family: var(--font-head);
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: var(--accent);
-    line-height: 1;
-  }
-
-  .stat-label {
-    color: var(--muted);
-    font-size: 0.9375rem;
-    font-weight: 500;
+    font-style: italic;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: var(--text);
+    opacity: 0.9;
   }
 
   @media (max-width: 768px) {
