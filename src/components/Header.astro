@@ -1,23 +1,27 @@
 ---
 interface Props {
-  lang?: 'es' | 'en';
+  lang?: 'es' | 'en' | 'pt';
 }
 const { lang = 'es' } = Astro.props;
 
 const path = Astro.url.pathname;
-const otherLang = lang === 'es' ? 'en' : 'es';
-const otherPath = lang === 'es'
-  ? '/en' + (path === '/' ? '' : path)
-  : (path.replace(/^\/en/, '') || '/');
 
 const nav = lang === 'es'
   ? [{ href: '/', label: 'Inicio' }, { href: '/blog', label: 'Blog' }]
-  : [{ href: '/en', label: 'Home' }, { href: '/en/blog', label: 'Blog' }];
+  : lang === 'en'
+  ? [{ href: '/en', label: 'Home' }, { href: '/en/blog', label: 'Blog' }]
+  : [{ href: '/pt', label: 'Início' }, { href: '/pt/blog', label: 'Blog' }];
+
+const logoHref = lang === 'es' ? '/' : lang === 'en' ? '/en' : '/pt';
+
+const esPath = path.replace(/^\/(en|pt)/, '') || '/';
+const enPath = '/en' + (path.replace(/^\/(en|pt)/, '') || '');
+const ptPath = '/pt' + (path.replace(/^\/(en|pt)/, '') || '');
 ---
 
 <header class="header">
   <div class="container header-inner">
-    <a href={lang === 'es' ? '/' : '/en'} class="logo">
+    <a href={logoHref} class="logo">
       <svg class="logo-icon" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
         <rect width="32" height="32" rx="6" fill="#1db954" opacity="0.15"/>
         <path d="M20 8a10 10 0 1 1-10 10 8 8 0 1 0 10-10z" fill="#1db954"/>
@@ -41,10 +45,22 @@ const nav = lang === 'es'
         </svg>
         Spotify
       </a>
-      <a href={otherPath} class="lang-toggle" hreflang={otherLang}
-         onclick="try{sessionStorage.setItem('sl-lang',arguments[0].currentTarget.getAttribute('hreflang'))}catch(e){}">
-        {otherLang.toUpperCase()}
-      </a>
+      <div class="lang-switcher">
+        {lang === 'es'
+          ? <span class="lang-current">ES</span>
+          : <a href={esPath} class="lang-opt" hreflang="es" onclick="try{sessionStorage.setItem('sl-lang','es')}catch(e){}">ES</a>
+        }
+        <span class="lang-sep">·</span>
+        {lang === 'en'
+          ? <span class="lang-current">EN</span>
+          : <a href={enPath} class="lang-opt" hreflang="en" onclick="try{sessionStorage.setItem('sl-lang','en')}catch(e){}">EN</a>
+        }
+        <span class="lang-sep">·</span>
+        {lang === 'pt'
+          ? <span class="lang-current">PT</span>
+          : <a href={ptPath} class="lang-opt" hreflang="pt" onclick="try{sessionStorage.setItem('sl-lang','pt')}catch(e){}">PT</a>
+        }
+      </div>
     </nav>
   </div>
 </header>
@@ -105,20 +121,36 @@ const nav = lang === 'es'
     font-size: 0.875rem;
   }
 
-  .lang-toggle {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--muted);
+  .lang-switcher {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
     border: 1px solid var(--card-border);
     border-radius: 50px;
-    padding: 0.3rem 0.625rem;
-    transition: color 0.15s, border-color 0.15s;
+    padding: 0.25rem 0.625rem;
   }
 
-  .lang-toggle:hover {
+  .lang-opt, .lang-current, .lang-sep {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .lang-sep {
+    color: rgba(255,255,255,0.2);
+  }
+
+  .lang-current {
     color: var(--text);
-    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .lang-opt {
+    color: var(--muted);
+    transition: color 0.15s;
+  }
+
+  .lang-opt:hover {
+    color: var(--text);
   }
 
   @media (max-width: 600px) {

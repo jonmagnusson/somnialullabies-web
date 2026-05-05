@@ -1,0 +1,321 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog'))
+  .filter(p => p.data.lang === 'pt')
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const playlists = [
+  {
+    name: 'Sons de Chuva para Dormir Bebês',
+    description: 'Chuva suave e constante para acalmar e fazer seu bebê adormecer profundamente.',
+    id: '4CphJX2ymZVWBHcKdtkqlZ',
+    image: '/playlists/chuva.webp',
+  },
+  {
+    name: 'Canções de Ninar | Criação Consciente',
+    description: 'Canções de ninar gentis para criar com presença e amor.',
+    id: '5KA3hvQlkNtpvb1XI3Sadp',
+    image: '/playlists/criacao.webp',
+  },
+  {
+    name: 'Sonidos de la Naturaleza',
+    description: 'Sons relaxantes de florestas e rios para um sono profundo e tranquilo.',
+    id: '1c4BdZBOGY5pAVOeRgIxRA',
+    image: '/playlists/naturaleza.webp',
+  },
+  {
+    name: 'Océano Relajante',
+    description: 'Ondas do oceano e brisa do mar para noites de descanso profundo.',
+    id: '0lTtnKNw9qrRu02kPO8Rx0',
+    image: '/playlists/oceano.webp',
+  },
+];
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString('pt', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+---
+
+<Layout
+  title="Somnia Lullabies"
+  description="Canções de ninar e sons da natureza para ajudar seu bebê a dormir. Playlists no Spotify para toda a família."
+  lang="pt"
+>
+  <Header lang="pt" />
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <h1 class="hero-title">
+          O quarto não precisa<br />
+          <em>de silêncio.</em>
+        </h1>
+        <p class="hero-statement">Precisa de segurança.</p>
+        <p class="hero-sub">
+          Canções de ninar e sons da natureza para acompanhar o sono do seu bebê —
+          com calma, sem pressa.
+        </p>
+        <div class="hero-actions">
+          <a
+            href="https://open.spotify.com/user/somnialullabies"
+            class="btn btn-primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="20" height="20" viewBox="0 0 168 168" aria-hidden="true">
+              <circle cx="84" cy="84" r="84" fill="white"/>
+              <path d="M119.1 114.6c-1.5 2.4-4.6 3.1-7 1.7-19.3-11.8-43.7-14.5-72.5-8-2.7.6-5.4-1.1-6-3.8-.6-2.7 1.1-5.4 3.8-6 31.5-7.1 58.5-4 79.9 9.1 2.4 1.5 3.1 4.6 1.8 7zm10-22.3c-1.9 3-5.8 4-8.9 2.1-22.1-13.6-55.8-17.5-82-9.5-3.4 1-6.9-.9-8-4.3-1-3.4.9-6.9 4.3-8 29.9-9.1 67-4.7 92.4 10.9 3.1 1.9 4 5.8 2.2 8.8zm.9-23.2c-26.6-15.8-70.6-17.2-96-9.5-4.1 1.2-8.5-1.1-9.7-5.2-1.2-4.1 1.1-8.5 5.2-9.7 29.1-8.8 77.4-7.1 108.5 11.3 3.7 2.2 4.9 7 2.7 10.7-2.2 3.7-7 4.9-10.7 2.7z" fill="#1DB954"/>
+            </svg>
+            Ouvir no Spotify
+          </a>
+          <a href="#playlists" class="btn btn-outline">Ver playlists</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Playlists -->
+    <section class="playlists" id="playlists">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Nossas playlists</span>
+          <h2 class="section-title">Para quando<br />as palavras não bastam</h2>
+          <p class="section-sub">
+            Mais de 19 milhões de streams por ano — não porque pedimos,
+            mas porque algo aqui ressoa.
+          </p>
+        </div>
+
+        <div class="playlist-grid">
+          {playlists.map((p, i) => (
+            <a href={`spotify:playlist:${p.id}`} class="playlist-card" rel="noopener noreferrer">
+              <div class="playlist-cover-wrap">
+                <img
+                  src={p.image}
+                  alt={p.name}
+                  class="playlist-cover"
+                  width="840"
+                  height="840"
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+              </div>
+              <div class="playlist-body">
+                <h3 class="playlist-name">{p.name}</h3>
+                <p class="playlist-desc">{p.description}</p>
+                <span class="playlist-cta">
+                  <svg width="18" height="18" viewBox="0 0 168 168" aria-hidden="true">
+                    <circle cx="84" cy="84" r="84" fill="white"/>
+                    <path d="M119.1 114.6c-1.5 2.4-4.6 3.1-7 1.7-19.3-11.8-43.7-14.5-72.5-8-2.7.6-5.4-1.1-6-3.8-.6-2.7 1.1-5.4 3.8-6 31.5-7.1 58.5-4 79.9 9.1 2.4 1.5 3.1 4.6 1.8 7zm10-22.3c-1.9 3-5.8 4-8.9 2.1-22.1-13.6-55.8-17.5-82-9.5-3.4 1-6.9-.9-8-4.3-1-3.4.9-6.9 4.3-8 29.9-9.1 67-4.7 92.4 10.9 3.1 1.9 4 5.8 2.2 8.8zm.9-23.2c-26.6-15.8-70.6-17.2-96-9.5-4.1 1.2-8.5-1.1-9.7-5.2-1.2-4.1 1.1-8.5 5.2-9.7 29.1-8.8 77.4-7.1 108.5 11.3 3.7 2.2 4.9 7 2.7 10.7-2.2 3.7-7 4.9-10.7 2.7z" fill="#1DB954"/>
+                  </svg>
+                  Ouvir no Spotify
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about">
+      <div class="container about-inner">
+        <div class="about-text">
+          <span class="section-label">O que acreditamos</span>
+          <h2 class="section-title">A sua calma<br /><em>também é ouvida.</em></h2>
+          <p class="about-body">
+            A Somnia Lullabies nasceu de uma observação simples: o que acalma um bebê
+            não é o silêncio — é a presença. As canções de ninar fazem a mesma coisa
+            há séculos porque funcionam, não porque são mágica.
+          </p>
+          <p class="about-body">
+            Nossa música chega a famílias de língua espanhola e portuguesa em todo o mundo.
+            No Spotify, no seu idioma.
+          </p>
+        </div>
+        <div class="about-principles">
+          <div class="principle-card">
+            <p>"O cansaço não é fracasso. É paternidade."</p>
+          </div>
+          <div class="principle-card">
+            <p>"O bebê não é um problema.<br />É uma pessoa aprendendo a descansar."</p>
+          </div>
+          <div class="principle-card">
+            <p>"A música não resolve.<br />Ela faz companhia."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog preview -->
+    {posts.length > 0 && (
+      <section class="blog-preview">
+        <div class="container">
+          <div class="blog-head">
+            <div>
+              <span class="section-label">Do blog</span>
+              <h2 class="section-title">Sobre o sono</h2>
+            </div>
+            <a href="/pt/blog" class="btn btn-outline">Ver todos →</a>
+          </div>
+          <div class="blog-grid">
+            {posts.map(post => (
+              <a href={`/pt/blog/${post.id}`} class="blog-card">
+                <time class="blog-date" datetime={post.data.pubDate.toISOString()}>
+                  {formatDate(post.data.pubDate)}
+                </time>
+                <h3 class="blog-title">{post.data.title}</h3>
+                <p class="blog-desc">{post.data.description}</p>
+                <span class="blog-read">Ler mais →</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+  </main>
+
+  <Footer lang="pt" />
+</Layout>
+
+<style>
+  .hero {
+    position: relative;
+    padding: 7rem 0 6rem;
+    overflow: hidden;
+    text-align: center;
+  }
+  .hero-glow {
+    position: absolute;
+    top: -10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 700px;
+    height: 400px;
+    background: radial-gradient(ellipse, rgba(29, 185, 84, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .hero-title {
+    font-family: var(--font-head);
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .hero-title em { font-style: italic; color: var(--accent); }
+  .hero-statement {
+    font-family: var(--font-head);
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-style: italic;
+    color: var(--accent);
+    margin-top: -0.75rem;
+    letter-spacing: -0.01em;
+  }
+  .hero-sub {
+    color: var(--muted);
+    font-size: clamp(1rem, 2.5vw, 1.125rem);
+    max-width: 520px;
+    line-height: 1.7;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 0.5rem;
+  }
+  .playlists { padding: 5rem 0; }
+  .section-head { margin-bottom: 3rem; }
+  .playlist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.25rem;
+  }
+  .playlist-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--r-card);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+    transition: border-color 0.2s, transform 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .playlist-card:hover { border-color: rgba(29, 185, 84, 0.3); transform: translateY(-3px); }
+  .playlist-cover-wrap { aspect-ratio: 1 / 1; overflow: hidden; }
+  .playlist-cover {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.35s ease;
+  }
+  .playlist-card:hover .playlist-cover { transform: scale(1.04); }
+  .playlist-body {
+    padding: 1.25rem 1.5rem 1.5rem;
+    display: flex; flex-direction: column; gap: 0.5rem; flex: 1;
+  }
+  .playlist-name { font-family: var(--font-head); font-size: 1.125rem; font-weight: 600; }
+  .playlist-desc { color: var(--muted); font-size: 0.875rem; line-height: 1.5; flex: 1; }
+  .playlist-cta {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--accent); color: #000;
+    font-size: 0.875rem; font-weight: 700;
+    padding: 0.625rem 1.125rem; border-radius: 50px;
+    margin-top: 0.75rem; align-self: flex-start;
+    transition: opacity 0.15s, transform 0.15s;
+  }
+  .playlist-card:hover .playlist-cta { opacity: 0.9; transform: translateY(-1px); }
+  .about { padding: 5rem 0; }
+  .about-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+  }
+  .about-body { color: var(--muted); font-size: 1.0625rem; line-height: 1.75; margin-top: 1.25rem; }
+  .about-principles { display: flex; flex-direction: column; gap: 1rem; }
+  .principle-card {
+    border-left: 2px solid var(--accent);
+    padding: 1.125rem 1.5rem;
+    background: var(--card);
+    border-radius: 0 16px 16px 0;
+  }
+  .principle-card p {
+    font-family: var(--font-head); font-style: italic;
+    font-size: 1.0625rem; line-height: 1.5; color: var(--text); opacity: 0.9;
+  }
+  @media (max-width: 768px) {
+    .about-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+  .blog-preview { padding: 5rem 0; }
+  .blog-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 1.5rem; margin-bottom: 2.5rem; flex-wrap: wrap;
+  }
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+  .blog-card {
+    background: var(--card); border: 1px solid var(--card-border);
+    border-radius: var(--r-card); padding: 2rem 1.75rem;
+    display: flex; flex-direction: column; gap: 0.625rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .blog-card:hover { border-color: rgba(255,255,255,0.14); transform: translateY(-3px); }
+  .blog-date { font-size: 0.8125rem; color: var(--muted); font-weight: 500; }
+  .blog-title { font-family: var(--font-head); font-size: 1.1875rem; font-weight: 600; line-height: 1.3; margin-top: 0.25rem; }
+  .blog-desc { color: var(--muted); font-size: 0.9375rem; line-height: 1.55; flex: 1; }
+  .blog-read { color: var(--accent); font-size: 0.875rem; font-weight: 600; margin-top: 0.75rem; }
+</style>

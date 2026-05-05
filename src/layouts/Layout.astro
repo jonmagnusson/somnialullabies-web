@@ -3,7 +3,7 @@ interface Props {
   title: string;
   description?: string;
   image?: string;
-  lang?: 'es' | 'en';
+  lang?: 'es' | 'en' | 'pt';
 }
 
 const {
@@ -38,8 +38,14 @@ const fullTitle = title === 'Somnia Lullabies' ? title : `${title} | Somnia Lull
     {lang === 'es' && (
       <link rel="alternate" hreflang="en" href={`https://somnialullabies.com/en${Astro.url.pathname === '/' ? '' : Astro.url.pathname}`} />
     )}
+    {lang === 'es' && (
+      <link rel="alternate" hreflang="pt" href={`https://somnialullabies.com/pt${Astro.url.pathname === '/' ? '' : Astro.url.pathname}`} />
+    )}
     {lang === 'en' && (
       <link rel="alternate" hreflang="es" href={`https://somnialullabies.com${Astro.url.pathname.replace(/^\/en/, '') || '/'}`} />
+    )}
+    {lang === 'pt' && (
+      <link rel="alternate" hreflang="es" href={`https://somnialullabies.com${Astro.url.pathname.replace(/^\/pt/, '') || '/'}`} />
     )}
 
     {lang === 'es' && (
@@ -48,11 +54,16 @@ const fullTitle = title === 'Somnia Lullabies' ? title : `${title} | Somnia Lull
           try {
             if (sessionStorage.getItem('sl-lang')) return;
             var l = (navigator.language || '').toLowerCase();
-            if (!l.startsWith('en')) return;
-            sessionStorage.setItem('sl-lang', 'en');
             var p = window.location.pathname;
-            var map = { '/': '/en', '/blog': '/en/blog', '/blog/': '/en/blog/' };
-            window.location.replace(map[p] || '/en');
+            if (l.startsWith('pt')) {
+              sessionStorage.setItem('sl-lang', 'pt');
+              var ptMap = { '/': '/pt', '/blog': '/pt/blog', '/blog/': '/pt/blog/' };
+              window.location.replace(ptMap[p] || '/pt');
+            } else if (l.startsWith('en')) {
+              sessionStorage.setItem('sl-lang', 'en');
+              var enMap = { '/': '/en', '/blog': '/en/blog', '/blog/': '/en/blog/' };
+              window.location.replace(enMap[p] || '/en');
+            }
           } catch (e) {}
         })();
       </script>
