@@ -3,6 +3,7 @@ title: "Música para dormir a tu bebé: guía completa para padres"
 description: "Descubre cómo la música de cuna puede transformar las noches de tu familia. Consejos prácticos, tipos de música y las mejores playlists para bebés."
 pubDate: 2026-04-15
 tags: ["sueño", "canciones de cuna", "consejos"]
+lang: es
 ---
 
 El sueño es uno de los grandes retos de la crianza. Si eres padre o madre primeriza, sabes bien lo que significa mirar el reloj a las 3 de la madrugada mientras tu bebé no para de llorar. La buena noticia: la música puede marcar una diferencia enorme.

@@ -1,13 +1,23 @@
 ---
-const nav = [
-  { href: '/', label: 'Inicio' },
-  { href: '/blog', label: 'Blog' },
-];
+interface Props {
+  lang?: 'es' | 'en';
+}
+const { lang = 'es' } = Astro.props;
+
+const path = Astro.url.pathname;
+const otherLang = lang === 'es' ? 'en' : 'es';
+const otherPath = lang === 'es'
+  ? '/en' + (path === '/' ? '' : path)
+  : (path.replace(/^\/en/, '') || '/');
+
+const nav = lang === 'es'
+  ? [{ href: '/', label: 'Inicio' }, { href: '/blog', label: 'Blog' }]
+  : [{ href: '/en', label: 'Home' }, { href: '/en/blog', label: 'Blog' }];
 ---
 
 <header class="header">
   <div class="container header-inner">
-    <a href="/" class="logo">
+    <a href={lang === 'es' ? '/' : '/en'} class="logo">
       <svg class="logo-icon" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
         <rect width="32" height="32" rx="6" fill="#1db954" opacity="0.15"/>
         <path d="M20 8a10 10 0 1 1-10 10 8 8 0 1 0 10-10z" fill="#1db954"/>
@@ -30,6 +40,10 @@ const nav = [
           <path d="M119.1 114.6c-1.5 2.4-4.6 3.1-7 1.7-19.3-11.8-43.7-14.5-72.5-8-2.7.6-5.4-1.1-6-3.8-.6-2.7 1.1-5.4 3.8-6 31.5-7.1 58.5-4 79.9 9.1 2.4 1.5 3.1 4.6 1.8 7zm10-22.3c-1.9 3-5.8 4-8.9 2.1-22.1-13.6-55.8-17.5-82-9.5-3.4 1-6.9-.9-8-4.3-1-3.4.9-6.9 4.3-8 29.9-9.1 67-4.7 92.4 10.9 3.1 1.9 4 5.8 2.2 8.8zm.9-23.2c-26.6-15.8-70.6-17.2-96-9.5-4.1 1.2-8.5-1.1-9.7-5.2-1.2-4.1 1.1-8.5 5.2-9.7 29.1-8.8 77.4-7.1 108.5 11.3 3.7 2.2 4.9 7 2.7 10.7-2.2 3.7-7 4.9-10.7 2.7z" fill="#1DB954"/>
         </svg>
         Spotify
+      </a>
+      <a href={otherPath} class="lang-toggle" hreflang={otherLang}
+         onclick="try{sessionStorage.setItem('sl-lang',arguments[0].currentTarget.getAttribute('hreflang'))}catch(e){}">
+        {otherLang.toUpperCase()}
       </a>
     </nav>
   </div>
@@ -89,6 +103,22 @@ const nav = [
   .nav-cta {
     padding: 0.5rem 1.125rem;
     font-size: 0.875rem;
+  }
+
+  .lang-toggle {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    border: 1px solid var(--card-border);
+    border-radius: 50px;
+    padding: 0.3rem 0.625rem;
+    transition: color 0.15s, border-color 0.15s;
+  }
+
+  .lang-toggle:hover {
+    color: var(--text);
+    border-color: rgba(255, 255, 255, 0.2);
   }
 
   @media (max-width: 600px) {

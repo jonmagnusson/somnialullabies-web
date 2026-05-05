@@ -3,12 +3,14 @@ interface Props {
   title: string;
   description?: string;
   image?: string;
+  lang?: 'es' | 'en';
 }
 
 const {
   title,
   description = 'Canciones de cuna y sonidos relajantes para que tu bebé duerma tranquilo.',
   image,
+  lang = 'es',
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -16,7 +18,7 @@ const fullTitle = title === 'Somnia Lullabies' ? title : `${title} | Somnia Lull
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -33,6 +35,28 @@ const fullTitle = title === 'Somnia Lullabies' ? title : `${title} | Somnia Lull
     <meta property="og:description" content={description} />
     {image && <meta property="og:image" content={image} />}
     <meta name="twitter:card" content="summary_large_image" />
+    {lang === 'es' && (
+      <link rel="alternate" hreflang="en" href={`https://somnialullabies.com/en${Astro.url.pathname === '/' ? '' : Astro.url.pathname}`} />
+    )}
+    {lang === 'en' && (
+      <link rel="alternate" hreflang="es" href={`https://somnialullabies.com${Astro.url.pathname.replace(/^\/en/, '') || '/'}`} />
+    )}
+
+    {lang === 'es' && (
+      <script is:inline>
+        (function () {
+          try {
+            if (sessionStorage.getItem('sl-lang')) return;
+            var l = (navigator.language || '').toLowerCase();
+            if (!l.startsWith('en')) return;
+            sessionStorage.setItem('sl-lang', 'en');
+            var p = window.location.pathname;
+            var map = { '/': '/en', '/blog': '/en/blog', '/blog/': '/en/blog/' };
+            window.location.replace(map[p] || '/en');
+          } catch (e) {}
+        })();
+      </script>
+    )}
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
